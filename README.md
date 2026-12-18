@@ -1,6 +1,4 @@
-# canadian_citizenship_practice_test
-
-## Canadian Citizenship Practice Test
+# Canadian Citizenship Practice Test (Unofficial)
 
 ## Disclaimer
 
