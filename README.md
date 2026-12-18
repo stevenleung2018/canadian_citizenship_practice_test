@@ -18,6 +18,7 @@ The app is available on Posit Connect Cloud: [Canadian Citizenship Practice Test
 
 ### Run locally
 
+Please use Python 3.14. Do not use Python 3.15 because it is not supported by Posit Connect Cloud.
 ```bash
 python -m pip install -r requirements.txt
 shiny run --reload src/app.py
