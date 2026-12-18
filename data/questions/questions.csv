@@ -1,33 +1,51 @@
-Question,Correct answer,Other answer 1,Other answer 2,Other answer 3,Section number in the guide,Page number in the guide
-What do citizenship officials verify when you apply?,Your status and whether you meet the requirements,Your favourite hockey team,Your future address in a different country,Your ownership of property,1,8
-How long may a citizenship application take to process?,Several months,Several hours,Several days,Several years,1,8
-Which statement describes the citizenship test?,It is usually a written test but could be an interview,It is always an oral interview,It is optional for all applicants,It is only available in English,1,9
-What knowledge is tested in the citizenship test?,Knowledge of Canada and of citizenship responsibilities,Knowledge of all Canadian businesses,Knowledge of every Canadian landmark,Knowledge of international sports,1,9
-Which languages may be used to demonstrate proficiency for citizenship?,English or French,English or Mandarin,English or German,French or Spanish,1,9
-Who is exempt from the citizenship test knowledge requirement?,Adult applicants 55 years of age and over,All applicants under 18,Applicants with a university degree,Applicants born outside Canada,1,9
-What happens if you pass the citizenship test and meet the requirements?,You receive a Notice to Appear for the Oath,You immediately receive a Canadian passport,You are exempt from paying taxes,You receive a provincial driver's licence,1,10
-What must you do at the citizenship ceremony?,Take the oath; sign the oath form; receive your certificate,Only sign a residence form,Vote in a federal election,Present a passport to enter the country,1,10
-What is the purpose of the citizenship oath?,To affirm allegiance to Canada and uphold Canadian laws,To pledge to buy Canadian products,To promise to own property,To give up all former citizenship,1,10
-Which of these is a responsibility of Canadian citizens?,Obeying the law,Owning a house,Buying a car,Playing a sport,2,13
-Which of these is another responsibility of Canadian citizens?,Taking responsibility for yourself and your family,Starting a business,Travelling outside Canada,Learning to cook,2,13
-What are Canadian citizens legally required to do when called?,Serve on a jury,Become a member of Parliament,Join the Canadian Forces,Own a business,2,13
-What right comes with the responsibility to vote in elections?,The right to vote,The right to choose a prime minister directly,The right to sit on every jury,The right to receive a government vehicle,2,13
-How can citizens help others in their community?,Volunteer their time,Receive wages for every task,Compete for a public office,Purchase a private health clinic,2,14
-Which of these is a responsibility that supports Canada’s heritage?,Protecting and enjoying Canada’s natural and cultural heritage,Replacing all historic buildings,Removing provincial parks,Privatizing all public land,2,14
-Is military service compulsory in Canada?,No,"Yes, only for citizens 18 and older","Yes, for all residents",Only during federal elections,2,14
-What is one noble way to contribute to Canada through the military?,Serving in the Canadian Forces,Buying military equipment,Designing political campaigns,Working as a foreign diplomat,2,14
-Which section of the guide covers citizenship rights and responsibilities?,Rights and Responsibilities of Citizenship,Canada's Economy,Canadian Symbols,The Justice System,2,11
-Which of these is a fundamental freedom listed in the guide?,Freedom of conscience and religion,Freedom to ignore all laws,Freedom to monopolize a market,Freedom to enter a private election meeting,2,11
-Which of these is another fundamental freedom listed in the guide?,Freedom of peaceful assembly,Freedom to own all public property,Freedom to order another citizen to vote,Freedom to avoid all taxes,2,11
-Which freedom includes freedom of speech and the press?,Freedom of thought; belief; opinion and expression,Freedom to own private roads,Freedom to vote in private referendums,Freedom to choose provincial police,2,11
-Which tradition is preserved by Canadian law and history?,Ordered liberty,Government ownership of every business,Automatic jury service for every resident,The right to avoid all elections,2,11
-When was the Canadian Charter of Rights and Freedoms entrenched in the Constitution?,1982,1867,1949,2012,2,12
-Which Charter right allows Canadians to live and work anywhere in Canada?,Mobility rights,The right to veto a federal law,The right to hold a private court,The right to set provincial taxes,2,12
-Which Charter right protects Aboriginal treaty and other rights and freedoms?,Aboriginal Peoples' Rights,Manufacturing rights,Corporate property rights,Military command rights,2,12
-Which languages have equal status in Parliament and throughout the federal government?,English and French,English and Spanish,English and German,French and Mandarin,2,12
-Which of these is identified as a fundamental characteristic of Canadian heritage and identity?,Multiculturalism,Monopoly,Separation,Isolation,2,12
-Which of these is NOT a responsibility of Canadian citizens?,Buying a gun,Serving on a jury,Helping in the community,Participating in elections,2,13
-Which tradition does ordered liberty in Canada preserve?,The tradition of ordered liberty dating back to Magna Carta,The tradition of absolute monarchy,The tradition of military rule,The tradition of direct city rule,2,11
-Which of these is NOT a right guaranteed by the Charter?,A right to a private university,Aboriginal Peoples' Rights,Mobility rights,Official language rights,2,12
-
-
+Question,Correct answer,Other answer 1,Other answer 2,Other answer 3,Section number in the guide,Page number in the guide,Verified
+How can citizens help others in their community?,Volunteer their time,Receive wages for every task,Compete for a public office,Purchase a private health clinic,2,14,TRUE
+How long may a citizenship application take to process?,Several months,Several hours,Several days,Several years,1,8,TRUE
+Is military service compulsory in Canada?,No,"Yes, only for citizens 18 and older","Yes, for all residents",Only during federal elections,2,14,TRUE
+What are Canadian citizens legally required to do when called?,Serve on a jury,Become a member of Parliament,Join the Canadian Forces,Own a business,2,13,TRUE
+What do citizenship officials verify when you apply?,Your status and whether you meet the requirements,Your favourite hockey team,Your future address in a different country,Your ownership of property,1,8,TRUE
+What happens if you pass the citizenship test and meet the requirements?,You receive a Notice to Appear for the Oath,You immediately receive a Canadian passport,You are exempt from paying taxes,You receive a provincial driver's licence,1,10,TRUE
+What is one noble way to contribute to Canada through the military?,Serving in the Canadian Forces,Buying military equipment,Designing political campaigns,Working as a foreign diplomat,2,14,TRUE
+What is the capital city of Canada?,Ottawa,Toronto,Montreal,Vancouver,1,2,TRUE
+What is the capital of Nunavut?,Iqaluit,Whitehorse,Yellowknife,Ottawa,3,26,TRUE
+What is the capital of Yukon?,Whitehorse,Yellowknife,Iqaluit,Regina,3,22,TRUE
+What is the purpose of the citizenship oath?,To affirm allegiance to Canada and uphold Canadian laws,To pledge to buy Canadian products,To promise to own property,To give up all former citizenship,1,10,TRUE
+What must you do at the citizenship ceremony?,Take the oath; sign the oath form; receive your certificate,Only sign a residence form,Vote in a federal election,Present a passport to enter the country,1,10,TRUE
+What right comes with the responsibility to vote in elections?,The right to vote,The right to choose a prime minister directly,The right to sit on every jury,The right to receive a government vehicle,2,13,TRUE
+What symbol appears on the center of the Canadian flag?,Maple leaf,Star,Crown,Pine tree,2,13,TRUE
+When was the Canadian Charter of Rights and Freedoms entrenched in the Constitution?,1982,1867,1949,2012,2,12,TRUE
+Which Canadian city is nicknamed the Paris of the North?,Montreal,Toronto,Vancouver,Calgary,1,5,TRUE
+Which Canadian province is home to the city of Halifax?,Nova Scotia,New Brunswick,Ontario,Quebec,4,31,TRUE
+Which Canadian province is known for its French-speaking population?,Quebec,Ontario,British Columbia,Nova Scotia,1,3,TRUE
+Which Canadian province is the smallest by area?,Prince Edward Island,New Brunswick,Quebec,Ontario,2,18,TRUE
+Which Charter right allows Canadians to live and work anywhere in Canada?,Mobility rights,The right to veto a federal law,The right to hold a private court,The right to set provincial taxes,2,12,TRUE
+Which Charter right protects Aboriginal treaty and other rights and freedoms?,Aboriginal Peoples' Rights,Manufacturing rights,Corporate property rights,Military command rights,2,12,TRUE
+Which color is prominently featured on the Canadian flag?,Red,Blue,Green,Yellow,2,12,TRUE
+Which freedom includes freedom of speech and the press?,Freedom of thought; belief; opinion and expression,Freedom to own private roads,Freedom to vote in private referendums,Freedom to choose provincial police,2,11,TRUE
+Which languages have equal status in Parliament and throughout the federal government?,English and French,English and Spanish,English and German,French and Mandarin,2,12,TRUE
+Which of these is a fundamental freedom listed in the guide?,Freedom of conscience and religion,Freedom to ignore all laws,Freedom to monopolize a market,Freedom to enter a private election meeting,2,11,TRUE
+Which of these is a responsibility of Canadian citizens?,Obeying the law,Owning a house,Buying a car,Playing a sport,2,13,TRUE
+Which of these is a responsibility that supports Canada’s heritage?,Protecting and enjoying Canada’s natural and cultural heritage,Replacing all historic buildings,Removing provincial parks,Privatizing all public land,2,14,TRUE
+Which of these is another fundamental freedom listed in the guide?,Freedom of peaceful assembly,Freedom to own all public property,Freedom to order another citizen to vote,Freedom to avoid all taxes,2,11,TRUE
+Which of these is another responsibility of Canadian citizens?,Taking responsibility for yourself and your family,Starting a business,Travelling outside Canada,Learning to cook,2,13,TRUE
+Which of these is identified as a fundamental characteristic of Canadian heritage and identity?,Multiculturalism,Monopoly,Separation,Isolation,2,12,TRUE
+Which of these is NOT a right guaranteed by the Charter?,A right to a private university,Aboriginal Peoples' Rights,Mobility rights,Official language rights,2,12,TRUE
+Which province is known for its production of ice wine?,Ontario,Quebec,British Columbia,Alberta,4,34,TRUE
+Which province's capital city is Halifax?,Nova Scotia,New Brunswick,Ontario,Quebec,8,76,TRUE
+Which province's capital city is Quebec City?,Quebec,Ontario,Manitoba,Nova Scotia,6,53,TRUE
+Which province's capital city is Regina?,Saskatchewan,Manitoba,Alberta,Ontario,4,35,TRUE
+Which province's capital city is St. John's?,Newfoundland and Labrador,Nova Scotia,Quebec,Ontario,8,79,TRUE
+Which province's capital city is Whitehorse?,Yukon,Nunavut,Northwest Territories,British Columbia,9,86,TRUE
+Which province's economy benefits from tourism in the Maritimes?,Nova Scotia,New Brunswick,Manitoba,Ontario,8,78,TRUE
+Which province's economy is dominated by forestry?,British Columbia,Alberta,Ontario,Quebec,9,88,TRUE
+Which province's economy is driven by fishing and maritime industries?,Newfoundland and Labrador,Nova Scotia,Manitoba,Ontario,9,81,TRUE
+Which province's economy is driven by mining and energy?,Alberta,British Columbia,Manitoba,Ontario,7,68,TRUE
+Which province's economy is driven by mining and oil?,Yukon,Northwest Territories,Nunavut,Alberta,9,85,TRUE
+Which province's economy is heavily based on oil and gas?,Alberta,British Columbia,Ontario,Manitoba,8,71,TRUE
+Which province's economy is heavily based on oil sands?,Alberta,British Columbia,Manitoba,Ontario,5,41,TRUE
+Which province's economy relies heavily on forestry?,British Columbia,Alberta,Ontario,Quebec,5,49,TRUE
+Which province's largest city is Winnipeg?,Manitoba,Saskatchewan,Alberta,Ontario,4,38,TRUE
+Which section of the guide covers citizenship rights and responsibilities?,Rights and Responsibilities of Citizenship,Canada's Economy,Canadian Symbols,The Justice System,2,11,TRUE
+Which statement describes the citizenship test?,It is usually a written test but could be an interview,It is always an oral interview,It is optional for all applicants,It is only available in English,1,9,TRUE
+Which tradition does ordered liberty in Canada preserve?,The tradition of ordered liberty dating back to Magna Carta,The tradition of absolute monarchy,The tradition of military rule,The tradition of direct city rule,2,11,TRUE
+Which tradition is preserved by Canadian law and history?,Ordered liberty,Government ownership of every business,Automatic jury service for every resident,The right to avoid all elections,2,11,TRUE
