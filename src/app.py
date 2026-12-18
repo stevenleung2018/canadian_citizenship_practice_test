@@ -88,6 +88,7 @@ app_ui = ui.page_fluid(
             .app-shell { max-width: 860px; margin: 32px auto; }
             .brand { color: #1f4e79; margin-bottom: 4px; }
             .subtitle { color: #5d6670; margin-bottom: 24px; }
+            .disclaimer { color: #6b7280; font-size: 0.875rem; margin-bottom: 24px; }
             .question-card { background: white; border-radius: 14px; }
             .progress-text { color: #5d6670; font-weight: 600; }
             .answer-options label { margin: 6px 0; }
@@ -101,8 +102,14 @@ app_ui = ui.page_fluid(
     ),
     ui.div(
         {"class": "app-shell"},
-        ui.h2("Canadian Citizenship Practice Test", {"class": "brand"}),
-        ui.p("20 randomly selected questions across the study guide.", {"class": "subtitle"}),
+        ui.h2("Canadian Citizenship Practice Test (Unofficial)", {"class": "brand"}),
+        ui.p("Created by Steven Leung. 20 randomly selected questions across the study guide.", {"class": "subtitle"}),
+        ui.p(
+            "Unofficial application: this practice test is not affiliated with or endorsed by "
+            "the Government of Canada. I am not responsible for any damages caused by using "
+            "this application.",
+            {"class": "disclaimer"},
+        ),
         ui.output_ui("main_content"),
     ),
 )

@@ -2,6 +2,12 @@
 
 ## Canadian Citizenship Practice Test
 
+## Disclaimer
+
+This is an unofficial application and is not affiliated with or endorsed by the
+Government of Canada. I am not responsible for any damages caused by using this
+application.
+
 This repository includes a Shiny for Python practice test in [`src/app.py`](src/app.py).
 
 The app randomly selects 20 questions with a balanced 10-question split across the two
