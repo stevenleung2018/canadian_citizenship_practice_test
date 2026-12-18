@@ -7,7 +7,17 @@ from shiny import App, reactive, render, ui
 
 
 APP_DIR = Path(__file__).resolve().parent
-DATA_PATH = APP_DIR.parent / "data" / "questions" / "questions.csv"
+DATA_PATH = next(
+    (
+        path
+        for path in (
+            APP_DIR / "data" / "questions" / "questions.csv",
+            APP_DIR.parent / "data" / "questions" / "questions.csv",
+        )
+        if path.is_file()
+    ),
+    APP_DIR.parent / "data" / "questions" / "questions.csv",
+)
 
 
 def load_questions():
