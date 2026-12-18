@@ -24,10 +24,11 @@ def load_questions():
     questions = []
     with DATA_PATH.open("r", encoding="utf-8-sig", newline="") as csv_file:
         reader = csv.DictReader(csv_file)
+        has_verified_column = "Verified" in (reader.fieldnames or [])
         for row in reader:
             if not row or not row.get("Question"):
                 continue
-            if (row.get("Verified") or "").strip().upper() != "TRUE":
+            if has_verified_column and (row.get("Verified") or "").strip().upper() != "TRUE":
                 continue
             answers = [
                 row["Correct answer"],
@@ -49,6 +50,11 @@ def load_questions():
 
 
 def create_balanced_test(all_questions, count=20):
+    if count < 1:
+        raise ValueError("The requested question count must be at least 1.")
+    if len(all_questions) < count:
+        raise ValueError("There are not enough questions to create the test.")
+
     by_section = defaultdict(list)
     for question in all_questions:
         by_section[question["section"]].append(question)
@@ -128,7 +134,10 @@ app_ui = ui.page_fluid(
 
 
 def server(input, output, session):
-    test = reactive.value(create_balanced_test(ALL_QUESTIONS))
+    try:
+        test = reactive.value(create_balanced_test(ALL_QUESTIONS))
+    except ValueError:
+        test = reactive.value([])
     index = reactive.value(0)
     answers = reactive.value({})
     finished = reactive.value(False)
@@ -136,6 +145,14 @@ def server(input, output, session):
     @output
     @render.ui
     def main_content():
+        test_questions = test.get()
+        if not test_questions:
+            return ui.card(
+                {"class": "question-card"},
+                ui.card_header(ui.h3("No questions are available")),
+                ui.p("Check that the question CSV contains at least one valid question."),
+            )
+
         if finished.get():
             score = sum(
                 1
@@ -185,8 +202,13 @@ def server(input, output, session):
                 *review,
             )
 
-        question = test.get()[index.get()]
-        position = index.get() + 1
+        current_index = index.get()
+        if current_index >= len(test_questions):
+            finished.set(True)
+            return ui.div()
+
+        question = test_questions[current_index]
+        position = current_index + 1
         return ui.card(
             {"class": "question-card"},
             ui.card_header(
@@ -241,7 +263,10 @@ def server(input, output, session):
     @reactive.effect
     @reactive.event(input.restart)
     def restart_test():
-        test.set(create_balanced_test(ALL_QUESTIONS))
+        try:
+            test.set(create_balanced_test(ALL_QUESTIONS))
+        except ValueError:
+            test.set([])
         index.set(0)
         answers.set({})
         finished.set(False)

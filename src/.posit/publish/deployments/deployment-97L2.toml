@@ -10,8 +10,8 @@ id = "01a2881a-f48b-8a13-a663-aac37d5ac7ca"
 dashboard_url = "https://connect.posit.cloud/stevenleung/content/01a2881a-f48b-8a13-a663-aac37d5ac7ca"
 direct_url = "https://01a2881a-f48b-8a13-a663-aac37d5ac7ca.share.connect.posit.cloud"
 logs_url = "https://connect.posit.cloud/stevenleung/content/01a2881a-f48b-8a13-a663-aac37d5ac7ca/history"
-deployed_at = "2026-12-18T07:46:08.975Z"
-bundle_id = "01a2881d-6b94-964b-eb3a-1d02f46ad93c"
+deployed_at = "2026-12-18T16:06:30.495Z"
+bundle_id = "01a289e7-83a5-476e-436e-e7964e7e9cfd"
 files = [
     ".posit/publish/Canadian Citizenship Practice-VT48.toml",
     ".posit/publish/deployments/deployment-97L2.toml",
