@@ -25,3 +25,25 @@ shiny run --reload src/app.py
 For deployment on Posit Connect Cloud, set the entry point to `src/app.py` and include
 the repository's `requirements.txt`. The app resolves the question CSV relative to the
 repository, so it is also available during deployment.
+
+### Continuous deployment
+
+The GitHub Actions workflow in
+`.github/workflows/deploy-posit-connect-cloud.yml` validates the app and deploys
+updates to the existing Posit Connect Cloud content whenever `main` is updated. It can
+also be started manually from the Actions tab.
+
+Before the first automated deployment:
+
+1. Create a Connect Cloud client credential at
+   <https://login.posit.cloud/identity/credentials>.
+2. In the GitHub repository settings, add the client ID as the
+   `CONNECT_CLOUD_CLIENT_ID` Actions secret and the client secret as the
+   `CONNECT_CLOUD_CLIENT_SECRET` Actions secret. If the repository uses a `production`
+   environment, add the secrets to that environment instead.
+3. Keep the Connect Cloud account and content ID in the workflow aligned with the
+   intended destination. The client credential does not grant access to other
+   accounts or content.
+
+The client secret is only shown when the credential is created. Store it in GitHub
+Actions secrets, never in the repository or workflow file.
