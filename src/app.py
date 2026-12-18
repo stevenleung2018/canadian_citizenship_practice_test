@@ -11,8 +11,8 @@ DATA_PATH = next(
     (
         path
         for path in (
-            APP_DIR / "data" / "questions" / "questions.csv",
             APP_DIR.parent / "data" / "questions" / "questions.csv",
+            APP_DIR / "data" / "questions" / "questions.csv",
         )
         if path.is_file()
     ),
@@ -26,6 +26,8 @@ def load_questions():
         reader = csv.DictReader(csv_file)
         for row in reader:
             if not row or not row.get("Question"):
+                continue
+            if (row.get("Verified") or "").strip().upper() != "TRUE":
                 continue
             answers = [
                 row["Correct answer"],
