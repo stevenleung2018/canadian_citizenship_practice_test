@@ -14,7 +14,7 @@ The app randomly selects 20 questions with a balanced 10-question split across t
 sections in `data/questions/questions.csv`. It shows one question at a time, calculates
 the final score, and reviews each answer after submission.
 
-The app is available on Posit Connect Cloud: https://01a2881a-f48b-8a13-a663-aac37d5ac7ca.share.connect.posit.cloud/
+The app is available on Posit Connect Cloud: [Canadian Citizenship Practice Test (Unofficial)](https://stevenleung-canadian-citizenship-practice-test-unofficial.share.connect.posit.cloud)
 
 ### Run locally
 
