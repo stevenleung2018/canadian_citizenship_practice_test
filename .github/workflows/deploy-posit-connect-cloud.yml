@@ -44,9 +44,10 @@ jobs:
 
       - name: Deploy to Posit Connect Cloud
         run: |
-          rsconnect deploy shiny src \
+          rsconnect deploy shiny . \
             --connect-cloud \
             --account stevenleung \
             --app-id 01a2881a-f48b-8a13-a663-aac37d5ac7ca \
+            --entrypoint src.app \
             --title "Canadian Citizenship Practice Test (Unofficial)" \
             --requirements-file requirements.txt

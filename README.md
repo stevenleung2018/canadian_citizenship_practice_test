@@ -34,9 +34,9 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-For deployment on Posit Connect Cloud, set the entry point to `src/app.py` and include
-the repository's `requirements.txt`. The app resolves the question CSV relative to the
-repository, so it is also available during deployment.
+For deployment on Posit Connect Cloud, deploy the repository root with the
+`src.app` entry point and the repository's `requirements.txt`. This includes the
+root-level `data/questions/questions.csv` used by the application.
 
 ### Continuous integration and deployment
 
