@@ -1,7 +1,9 @@
+from pathlib import Path
+
 from shiny import App, reactive, render, ui
 
 if __package__:
-    from .question_data import load_questions
+    from .question_data import count_questions_by_verification, load_questions
     from .quiz import (
         PASSING_SCORE,
         TEST_QUESTION_COUNT,
@@ -10,7 +12,7 @@ if __package__:
     )
 else:
     try:
-        from question_data import load_questions
+        from question_data import count_questions_by_verification, load_questions
         from quiz import (
             PASSING_SCORE,
             TEST_QUESTION_COUNT,
@@ -20,7 +22,7 @@ else:
     except ModuleNotFoundError as error:
         if error.name not in {"question_data", "quiz"}:
             raise
-        from src.question_data import load_questions
+        from src.question_data import count_questions_by_verification, load_questions
         from src.quiz import (
             PASSING_SCORE,
             TEST_QUESTION_COUNT,
@@ -30,6 +32,12 @@ else:
 
 
 ALL_QUESTIONS = load_questions()
+QUESTION_COUNTS = count_questions_by_verification()
+APP_VERSION = (Path(__file__).resolve().parent.parent / "version.txt").read_text(
+    encoding="utf-8"
+).strip()
+if not APP_VERSION:
+    raise ValueError("version.txt must contain a version number.")
 
 
 app_ui = ui.page_fluid(
@@ -40,6 +48,7 @@ app_ui = ui.page_fluid(
             .app-shell { max-width: 860px; margin: 32px auto; }
             .brand { color: #1f4e79; margin-bottom: 4px; }
             .subtitle { color: #5d6670; margin-bottom: 24px; }
+            .app-metadata { color: #6b7280; font-size: 0.875rem; margin-bottom: 24px; }
             .disclaimer { color: #6b7280; font-size: 0.875rem; margin-bottom: 24px; }
             .question-card { background: white; border-radius: 14px; }
             .progress-text { color: #5d6670; font-weight: 600; }
@@ -56,6 +65,12 @@ app_ui = ui.page_fluid(
         {"class": "app-shell"},
         ui.h2("Canadian Citizenship Practice Test (Unofficial)", {"class": "brand"}),
         ui.p("Created by Steven Leung. 20 randomly selected questions across the study guide.", {"class": "subtitle"}),
+        ui.p(
+            f"Version {APP_VERSION} | Question pool: {QUESTION_COUNTS['total']:,} total "
+            f"({QUESTION_COUNTS['verified']:,} verified, "
+            f"{QUESTION_COUNTS['unverified']:,} yet to be verified)",
+            {"class": "app-metadata"},
+        ),
         ui.p(
             "Unofficial application: this practice test is not affiliated with or endorsed by "
             "the Government of Canada. I am not responsible for any damages caused by using "
