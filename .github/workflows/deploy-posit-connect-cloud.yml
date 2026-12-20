@@ -48,6 +48,6 @@ jobs:
             --connect-cloud \
             --account stevenleung \
             --app-id 01a2881a-f48b-8a13-a663-aac37d5ac7ca \
-            --entrypoint src.app \
+            --entrypoint src/app.py \
             --title "Canadian Citizenship Practice Test (Unofficial)" \
             --requirements-file requirements.txt
