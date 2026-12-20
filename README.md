@@ -10,6 +10,8 @@ Government of Canada. I am not responsible for any damages caused by using this
 application.
 
 This repository includes a Shiny for Python practice test in [`src/app.py`](src/app.py).
+The application version is stored in [`version.txt`](version.txt) and displayed with
+the current question-pool verification counts.
 
 The app randomly selects 20 questions while ensuring that every study guide section is
 represented. It shows one question at a time, calculates the final score, and reviews

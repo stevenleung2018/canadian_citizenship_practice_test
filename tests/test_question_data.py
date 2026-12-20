@@ -1,6 +1,6 @@
 from textwrap import dedent
 
-from question_data import load_questions
+from question_data import count_questions_by_verification, load_questions
 
 
 def write_questions_csv(tmp_path, content):
@@ -55,3 +55,39 @@ def test_load_questions_accepts_legacy_csv_without_verified_column(tmp_path):
     )
 
     assert len(load_questions(csv_path)) == 1
+
+
+def test_count_questions_by_verification_counts_all_nonempty_question_rows(tmp_path):
+    csv_path = write_questions_csv(
+        tmp_path,
+        """
+        Question,Verified
+        Verified with lowercase value,true
+        Awaiting verification,
+        Explicitly unverified,FALSE
+        ,TRUE
+        """,
+    )
+
+    assert count_questions_by_verification(csv_path) == {
+        "total": 3,
+        "verified": 1,
+        "unverified": 2,
+    }
+
+
+def test_count_questions_by_verification_supports_legacy_csv(tmp_path):
+    csv_path = write_questions_csv(
+        tmp_path,
+        """
+        Question
+        First question
+        Second question
+        """,
+    )
+
+    assert count_questions_by_verification(csv_path) == {
+        "total": 2,
+        "verified": 2,
+        "unverified": 0,
+    }

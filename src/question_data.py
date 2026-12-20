@@ -6,6 +6,27 @@ APP_DIR = Path(__file__).resolve().parent
 DATA_PATH = APP_DIR.parent / "data" / "questions" / "questions.csv"
 
 
+def count_questions_by_verification(data_path=DATA_PATH):
+    counts = {"total": 0, "verified": 0, "unverified": 0}
+
+    with Path(data_path).open("r", encoding="utf-8-sig", newline="") as csv_file:
+        reader = csv.DictReader(csv_file)
+        has_verified_column = "Verified" in (reader.fieldnames or [])
+
+        for row in reader:
+            if not row or not row.get("Question"):
+                continue
+
+            is_verified = (
+                not has_verified_column
+                or (row.get("Verified") or "").strip().upper() == "TRUE"
+            )
+            counts["total"] += 1
+            counts["verified" if is_verified else "unverified"] += 1
+
+    return counts
+
+
 def load_questions(data_path=DATA_PATH):
     questions = []
     with Path(data_path).open("r", encoding="utf-8-sig", newline="") as csv_file:
