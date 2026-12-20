@@ -49,6 +49,7 @@ app_ui = ui.page_fluid(
             .brand { color: #1f4e79; margin-bottom: 4px; }
             .subtitle { color: #5d6670; margin-bottom: 24px; }
             .app-metadata { color: #6b7280; font-size: 0.875rem; margin-bottom: 24px; }
+            .repository-link { color: #1f4e79; }
             .disclaimer { color: #6b7280; font-size: 0.875rem; margin-bottom: 24px; }
             .question-card { background: white; border-radius: 14px; }
             .progress-text { color: #5d6670; font-weight: 600; }
@@ -70,6 +71,17 @@ app_ui = ui.page_fluid(
             f"({QUESTION_COUNTS['verified']:,} verified, "
             f"{QUESTION_COUNTS['unverified']:,} yet to be verified)",
             {"class": "app-metadata"},
+        ),
+        ui.p(
+            ui.a(
+                "GitHub repository",
+                {
+                    "href": "https://github.com/stevenleung2018/canadian_citizenship_practice_test",
+                    "class": "repository-link",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer",
+                },
+            )
         ),
         ui.p(
             "Unofficial application: this practice test is not affiliated with or endorsed by "
