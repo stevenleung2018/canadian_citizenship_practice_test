@@ -1,98 +1,32 @@
-import csv
-import random
-from collections import defaultdict
-from pathlib import Path
-
 from shiny import App, reactive, render, ui
 
-
-APP_DIR = Path(__file__).resolve().parent
-DATA_PATH = next(
-    (
-        path
-        for path in (
-            APP_DIR.parent / "data" / "questions" / "questions.csv",
-            APP_DIR / "data" / "questions" / "questions.csv",
+if __package__:
+    from .question_data import load_questions
+    from .quiz import (
+        PASSING_SCORE,
+        TEST_QUESTION_COUNT,
+        create_balanced_test,
+        score_answers,
+    )
+else:
+    try:
+        from question_data import load_questions
+        from quiz import (
+            PASSING_SCORE,
+            TEST_QUESTION_COUNT,
+            create_balanced_test,
+            score_answers,
         )
-        if path.is_file()
-    ),
-    APP_DIR.parent / "data" / "questions" / "questions.csv",
-)
-
-
-def load_questions():
-    questions = []
-    with DATA_PATH.open("r", encoding="utf-8-sig", newline="") as csv_file:
-        reader = csv.DictReader(csv_file)
-        has_verified_column = "Verified" in (reader.fieldnames or [])
-        for row in reader:
-            if not row or not row.get("Question"):
-                continue
-            if has_verified_column and (row.get("Verified") or "").strip().upper() != "TRUE":
-                continue
-            answers = [
-                row["Correct answer"],
-                row["Other answer 1"],
-                row["Other answer 2"],
-                row["Other answer 3"],
-            ]
-            unique_answers = list(dict.fromkeys(answer for answer in answers if answer))
-            questions.append(
-                {
-                    "question": row["Question"],
-                    "correct": row["Correct answer"],
-                    "answers": unique_answers,
-                    "section": int(row["Section number in the guide"]),
-                    "page": int(row["Page number in the guide"]),
-                }
-            )
-    return questions
-
-
-def create_balanced_test(all_questions, count=20):
-    if count < 1:
-        raise ValueError("The requested question count must be at least 1.")
-    if len(all_questions) < count:
-        raise ValueError("There are not enough questions to create the test.")
-
-    by_section = defaultdict(list)
-    for question in all_questions:
-        by_section[question["section"]].append(question)
-
-    sections = sorted(by_section)
-    if count < len(sections):
-        raise ValueError("There are more sections than requested questions.")
-
-    selected = []
-    for section in sections:
-        selected.append(random.choice(by_section[section]))
-
-    selected_ids = {id(question) for question in selected}
-    for section in sections:
-        by_section[section] = [
-            question for question in by_section[section]
-            if id(question) not in selected_ids
-        ]
-
-    remaining_needed = count - len(selected)
-    while remaining_needed > 0:
-        available = [section for section in sections if by_section[section]]
-        if not available:
-            break
-        for section in available:
-            if remaining_needed == 0:
-                break
-            question = random.choice(by_section[section])
-            by_section[section].remove(question)
-            selected.append(question)
-            remaining_needed -= 1
-
-    random.shuffle(selected)
-    for question in selected:
-        answers = question["answers"].copy()
-        random.shuffle(answers)
-        question["shuffled_answers"] = answers
-    return selected
+    except ModuleNotFoundError as error:
+        if error.name not in {"question_data", "quiz"}:
+            raise
+        from src.question_data import load_questions
+        from src.quiz import (
+            PASSING_SCORE,
+            TEST_QUESTION_COUNT,
+            create_balanced_test,
+            score_answers,
+        )
 
 
 ALL_QUESTIONS = load_questions()
@@ -154,12 +88,8 @@ def server(input, output, session):
             )
 
         if finished.get():
-            score = sum(
-                1
-                for question in test.get()
-                if answers.get().get(id(question)) == question["correct"]
-            )
-            passed = score >= 15
+            score = score_answers(test.get(), answers.get())
+            passed = score >= PASSING_SCORE
             result_icon = "✓" if passed else "!"
             result_class = "score-pass" if passed else "score-fail"
 
@@ -189,12 +119,18 @@ def server(input, output, session):
                 ui.card(
                     {"class": "question-card"},
                     ui.card_header(
-                        ui.h3(f"{result_icon} Your score: {score} / 20", {"class": result_class})
+                        ui.h3(
+                            f"{result_icon} Your score: {score} / {TEST_QUESTION_COUNT}",
+                            {"class": result_class},
+                        )
                     ),
                     ui.p(
                         "You passed this practice test."
                         if passed
-                        else "You did not reach the passing score of 15 / 20.",
+                        else (
+                            "You did not reach the passing score of "
+                            f"{PASSING_SCORE} / {TEST_QUESTION_COUNT}."
+                        ),
                     ),
                     ui.input_action_button("restart", "Start a New Test", class_="btn-primary"),
                 ),
@@ -214,7 +150,7 @@ def server(input, output, session):
             ui.card_header(
                 ui.div(
                     ui.span(
-                        f"Question {position} of 20",
+                        f"Question {position} of {TEST_QUESTION_COUNT}",
                         {"class": "progress-text"},
                     )
                 )
@@ -230,7 +166,9 @@ def server(input, output, session):
                 {"class": "submit-row"},
                 ui.input_action_button(
                     "submit",
-                    "Submit Answer" if position < 20 else "Finish Test",
+                    "Submit Answer"
+                    if position < TEST_QUESTION_COUNT
+                    else "Finish Test",
                     class_="btn-primary",
                 ),
             ),
@@ -255,7 +193,7 @@ def server(input, output, session):
         updated_answers[id(question)] = selected_answer
         answers.set(updated_answers)
 
-        if index.get() == 19:
+        if index.get() == TEST_QUESTION_COUNT - 1:
             finished.set(True)
         else:
             index.set(index.get() + 1)
