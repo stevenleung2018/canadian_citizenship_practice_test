@@ -2,7 +2,6 @@
 
 [![CI](https://github.com/stevenleung2018/canadian_citizenship_practice_test/actions/workflows/ci.yml/badge.svg)](https://github.com/stevenleung2018/canadian_citizenship_practice_test/actions/workflows/ci.yml)
 [![CD](https://github.com/stevenleung2018/canadian_citizenship_practice_test/actions/workflows/deploy-posit-connect-cloud.yml/badge.svg)](https://github.com/stevenleung2018/canadian_citizenship_practice_test/actions/workflows/deploy-posit-connect-cloud.yml)
-[![codecov](https://codecov.io/gh/stevenleung2018/canadian_citizenship_practice_test/branch/main/graph/badge.svg)](https://codecov.io/gh/stevenleung2018/canadian_citizenship_practice_test)
 
 ## Disclaimer
 
@@ -28,15 +27,12 @@ shiny run --reload src/app.py
 
 ### Run tests
 
-Install the development dependencies and run pytest with coverage reporting:
+Install the development dependencies and run pytest:
 
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
-
-The run produces a terminal summary and `coverage.xml`, which the CI workflow uploads
-to Codecov.
 
 For deployment on Posit Connect Cloud, set the entry point to `src/app.py` and include
 the repository's `requirements.txt`. The app resolves the question CSV relative to the
