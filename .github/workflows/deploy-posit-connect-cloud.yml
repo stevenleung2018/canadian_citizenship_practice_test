@@ -1,4 +1,4 @@
-name: Deploy to Posit Connect Cloud
+name: CD
 
 on:
   push:
@@ -33,7 +33,7 @@ jobs:
           cache: pip
           cache-dependency-path: src/requirements.txt
 
-      - name: Install app and deployment dependencies
+      - name: Install deployment dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r src/requirements.txt "rsconnect-python>=1.31.0"
@@ -44,9 +44,10 @@ jobs:
 
       - name: Deploy to Posit Connect Cloud
         run: |
-          rsconnect deploy shiny src \
+          rsconnect deploy shiny . \
             --connect-cloud \
             --account stevenleung \
             --app-id 01a2881a-f48b-8a13-a663-aac37d5ac7ca \
+            --entrypoint src/app.py \
             --title "Canadian Citizenship Practice Test (Unofficial)" \
             --requirements-file requirements.txt
